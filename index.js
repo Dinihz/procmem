@@ -1,8 +1,19 @@
-async function main() {}
 const fs = require("node:fs/promises");
 
 async function main() {
   const userPid = process.argv[2];
+
+  if (!userPid) {
+    const message = "Use: procmon <process-name> or procmon --all";
+    console.log(message);
+    return;
+  }
+
+  if (userPid === "--all") {
+    const processes = await getAllProcesses();
+    console.log(processes);
+    return;
+  }
 
   const pids = await getProcessPid(userPid);
 
@@ -22,6 +33,35 @@ async function main() {
 
   console.log(`===== PROCMON =====\n Process: ${userPid}\n PIDs: ${pids.length}\n Memory: ${formattedMemory}\n
   ==================`);
+}
+
+async function getAllProcesses() {
+  try {
+    const entries = await fs.readdir("/proc", "utf8");
+    const pids = entries.filter((entry) => !isNaN(entry));
+
+    const processes = [];
+
+    for (const pid of pids) {
+      try {
+        const rawName = await fs.readFile(`/proc/${pid}/comm`, "utf8");
+        const memoryInKb = await getProcessMemory(pid);
+
+        processes.push({
+          pid: pid,
+          name: rawName.trim(),
+          memory: memoryInKb,
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    return processes;
+  } catch (err) {
+    console.error("Erro ao ler /proc:", err);
+    return [];
+  }
 }
 
 async function getProcessPid(userPid) {

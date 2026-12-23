@@ -1,2 +1,4 @@
 .pi/
 scripts/
+node_modules/
+*.tgz

@@ -1,0 +1,34 @@
+{
+  "name": "procmem",
+  "version": "1.0.0",
+  "description": "Tiny CLI that shows how much RAM a process uses on Linux, reading /proc directly",
+  "bin": {
+    "procmem": "bin/procmem.js"
+  },
+  "main": "src/proc.js",
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "start": "node bin/procmem.js",
+    "test": "node --test"
+  },
+  "os": [
+    "linux"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "linux",
+    "proc",
+    "procfs",
+    "memory",
+    "process",
+    "monitor",
+    "cli"
+  ],
+  "author": "Dinihz",
+  "license": "MIT"
+}
